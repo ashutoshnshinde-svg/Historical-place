@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Great Wall of China</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:      #1a100a;
+      --ink-soft: #4a3728;
+      --paper:    #f5f0e8;
+      --cream:    #ede6d6;
+      --red:      #9b2017;
+      --gold:     #c8922a;
+      --border:   #c5b89a;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background-color: var(--ink);
+      color: var(--paper);
+      text-align: center;
+      padding: 4rem 2rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 39px,
+        rgba(255,255,255,0.04) 39px,
+        rgba(255,255,255,0.04) 40px
+      );
+    }
+    .header-eyebrow {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    header h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .header-sub {
+      margin-top: 1rem;
+      font-size: 1rem;
+      color: rgba(245,240,232,0.6);
+      letter-spacing: 0.06em;
+    }
+    .header-rule {
+      width: 60px;
+      height: 2px;
+      background: var(--red);
+      margin: 1.5rem auto 0;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ── IMAGE SECTION ── */
+    .image-section {
+      margin: 3rem auto;
+      text-align: center;
+    }
+    .image-section img {
+      width: 100%;
+      max-width: 780px;
+      height: 420px;
+      object-fit: cover;
+      border: 6px solid var(--cream);
+      outline: 1px solid var(--border);
+      display: block;
+      margin: 0 auto;
+    }
+    .image-caption {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      margin-top: 0.75rem;
+      font-style: italic;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── ARTICLE SECTIONS ── */
+    .article {
+      padding: 0 0 3rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+    .article:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--red);
+      display: inline-block;
+    }
+
+    p {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      margin-bottom: 1.25rem;
+      max-width: 72ch;
+    }
+
+    /* ── PULL QUOTE ── */
+    blockquote {
+      border-left: 4px solid var(--gold);
+      padding: 1rem 1.5rem;
+      margin: 2rem 0;
+      background: var(--cream);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    /* ── FACTS LIST ── */
+    .facts-section {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 3rem 0;
+    }
+    .facts-section h2 {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+    .facts-section p {
+      color: rgba(245,240,232,0.7);
+    }
+    .facts-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .facts-list li {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(200,146,42,0.3);
+      border-radius: 4px;
+      padding: 1rem 1.25rem;
+      font-size: 0.95rem;
+      color: rgba(245,240,232,0.88);
+      line-height: 1.6;
+      position: relative;
+      padding-left: 2.25rem;
+    }
+    .facts-list li::before {
+      content: '▸';
+      color: var(--gold);
+      position: absolute;
+      left: 0.875rem;
+      top: 1rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: var(--cream);
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.04em;
+    }
+    footer strong {
+      color: var(--red);
+      font-weight: 400;
+    }
+
+    /* ── STAT STRIP ── */
+    .stat-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 2.5rem 0;
+    }
+    .stat {
+      flex: 1 1 140px;
+      text-align: center;
+      padding: 1.25rem 1rem;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--red);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <p class="header-eyebrow">A World Heritage Site</p>
+    <h1>The <em>Great Wall</em><br>of China</h1>
+    <p class="header-sub">万里长城 &nbsp;·&nbsp; Wànlǐ Chángchéng</p>
+    <div class="header-rule"></div>
+  </header>
+
+  <!-- IMAGE -->
+  <div class="container">
+    <div class="image-section">
+      <img
+        src="https://www.travelandleisure.com/thmb/ry2jtQ747cTHRKGD4YnbVVIbZtY=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/great-wall-china-winding-GWOC0417-f16a80ebf2e44948be8d6284c15a8b2c.jpg"
+        alt="The Great Wall of China stretching across green hills at Jinshanling"
+      />
+      <p class="image-caption">The Great Wall at Jinshanling, Hebei Province — one of the best-preserved sections of the Ming-era wall.</p>
+    </div>
+  </div>
+
+  <!-- STAT STRIP -->
+  <div class="container">
+    <div class="stat-strip">
+      <div class="stat"><span class="stat-num">21,196 km</span><span class="stat-label">Total Length</span></div>
+      <div class="stat"><span class="stat-num">~700 BC</span><span class="stat-label">First Built</span></div>
+      <div class="stat"><span class="stat-num">1987</span><span class="stat-label">UNESCO Listed</span></div>
+      <div class="stat"><span class="stat-num">10 M+</span><span class="stat-label">Visitors / Year</span></div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="container">
+    <section class="article">
+      <h2>What Is It?</h2>
+      <p>
+        The Great Wall of China is one of the most remarkable feats of engineering ever undertaken by humanity.
+        It is a series of fortifications — walls, watchtowers, garrison stations, and signal towers — built
+        across the historical northern borders of ancient Chinese states and Imperial China. Together, these
+        connected and discontinuous sections stretch an estimated <strong>21,196 kilometres</strong> in total length,
+        winding over mountains, deserts, and plains.
+      </p>
+      <p>
+        The wall was not built all at once. It was constructed, extended, and rebuilt by multiple Chinese dynasties
+        over more than two thousand years. The most well-known and best-preserved sections visible today were built
+        during the <strong>Ming Dynasty (1368–1644 AD)</strong>, using bricks, lime, and stone. Earlier sections from
+        the Qin and Han dynasties were made largely from tamped earth and are far less visible today.
+      </p>
+      <blockquote>
+        "A land without a wall is not China."<br>— Ancient Chinese proverb
+      </blockquote>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="article">
+      <h2>Location &amp; History</h2>
+      <p>
+        The Great Wall runs from <strong>Shanhaiguan on the eastern coast</strong> of China (near the Bohai Sea in Hebei
+        province) all the way westward to <strong>Jiayuguan in the Gobi Desert</strong> (in Gansu province). It passes
+        through provinces including Liaoning, Hebei, Tianjin, Beijing, Shanxi, Inner Mongolia, Ningxia, and Gansu.
+      </p>
+      <p>
+        Its origins date to approximately the <strong>7th century BC</strong>, when individual Chinese kingdoms began
+        building walls to protect their territories. After Qin Shi Huang unified China in 221 BC, he ordered the
+        connection of these walls into a single grand fortification. Subsequent dynasties — including the Han, Northern
+        Wei, Sui, Jin, and Ming — all added to, repaired, or relocated sections of the wall according to the military
+        threats of their era.
+      </p>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="article">
+      <h2>Historical Importance</h2>
+      <p>
+        The Great Wall served as the primary military defense line of northern China for over two millennia. Its chief
+        purpose was to guard against raids and invasions from nomadic groups of the Eurasian Steppe — including the
+        Xiongnu, Mongols, and Manchurians. The wall also regulated trade and migration, serving as a customs barrier
+        along the ancient <strong>Silk Road</strong>, with garrison towns controlling the movement of goods, people,
+        and armies.
+      </p>
+      <p>
+        Beyond military function, the wall is an enduring symbol of Chinese civilization — representing the immense
+        organizational power of the imperial state, the labor of millions of workers (many of whom perished during
+        construction), and the determination of a people to define and protect their homeland. In <strong>1987</strong>,
+        it was designated a <strong>UNESCO World Heritage Site</strong> and is widely regarded as one of the
+        Seven Wonders of the Medieval World.
+      </p>
+    </section>
+  </div>
+
+  <!-- FACTS SECTION -->
+  <section class="facts-section">
+    <div class="container">
+      <h2>Interesting Facts</h2>
+      <p>Things that make the Great Wall truly extraordinary:</p>
+      <ul class="facts-list">
+        <li>The wall is NOT visible from space with the naked eye — this is a popular myth debunked by astronauts including China's own Yang Liwei.</li>
+        <li>It is estimated that over <strong>400,000 people</strong> died during the construction of the wall, many buried within it.</li>
+        <li>Sticky rice was used as a binding agent in the mortar of the Ming-era wall sections, making them incredibly durable.</li>
+        <li>The wall includes over <strong>30,000 watchtowers</strong>, used to send smoke and fire signals across hundreds of kilometres in minutes.</li>
+        <li>Only about <strong>30%</strong> of the Ming-era wall remains in good condition; the rest has been eroded, dismantled, or absorbed by towns.</li>
+        <li>The Badaling section near Beijing, opened to tourists in 1957, remains the most visited — attracting over 10 million visitors annually.</li>
+        <li>The wall served not only as a defense barrier but also as a <strong>raised highway</strong>, allowing troops and supplies to move quickly along the border.</li>
+        <li>Different dynasties built the wall in different locations, which is why modern surveys find total lengths far greater than any single continuous structure.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Historical Place Assignment &nbsp;·&nbsp; <strong>The Great Wall of China</strong> &nbsp;·&nbsp; Prepared with HTML &amp; CSS</p>
+    <p style="margin-top:0.4rem;font-size:0.78rem;opacity:0.6;">Sources: UNESCO World Heritage Centre &nbsp;|&nbsp; National Geographic &nbsp;|&nbsp; China National Tourism Administration</p>
+  </footer>
+
+</body>
+</html>
+
+
